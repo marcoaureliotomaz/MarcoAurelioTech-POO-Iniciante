@@ -26,12 +26,12 @@ public class Main {
         //Jeito Certo de Abratração
         System.out.println("Jeito Certo de Abratração");
         // Criando abstrações do domínio
-        ContaBancaria conta = new ContaBancaria("123-4");
-        Cliente cliente = new Cliente("João Silva", "123.456.789-00", conta);
+        Cliente cliente = new Cliente("João Silva", "84646591057");
+        ContaBancaria conta = new ContaBancaria("123-4",cliente);
 
         // Usando o sistema de forma clara e segura
-        cliente.getConta().depositar(1000.0);
-        cliente.getConta().sacar(250.0);
+        conta.depositar(1000.0);
+        conta.sacar(250.0);
 
         // Exibindo estado através da abstração
         System.out.println("Cliente: " + cliente.getNome());
