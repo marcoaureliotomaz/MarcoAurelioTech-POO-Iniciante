@@ -1,0 +1,57 @@
+package org.example.heranca;
+
+public class ContaBancaria {
+
+    protected String numeroConta;
+    protected String numeroAgencia;
+    protected String titular;
+    protected double saldo;
+
+    public ContaBancaria(String numeroConta,
+                         String numeroAgencia,
+                         String titular,
+                         double saldoInicial) {
+
+        if (saldoInicial < 0) {
+            throw new IllegalArgumentException("Saldo inicial não pode ser negativo");
+        }
+
+        this.numeroConta = numeroConta;
+        this.numeroAgencia = numeroAgencia;
+        this.titular = titular;
+        this.saldo = saldoInicial;
+    }
+
+    public void depositar(double valor) {
+        if (valor <= 0) {
+            throw new IllegalArgumentException("Valor de depósito inválido");
+        }
+        saldo += valor;
+    }
+
+    public void sacar(double valor) {
+        if (valor <= 0) {
+            throw new IllegalArgumentException("Valor de saque inválido");
+        }
+        if (valor > saldo) {
+            throw new IllegalStateException("Saldo insuficiente");
+        }
+        saldo -= valor;
+    }
+
+    public double getSaldo() {
+        return saldo;
+    }
+
+    public String getNumeroConta() {
+        return numeroConta;
+    }
+
+    public String getNumeroAgencia() {
+        return numeroAgencia;
+    }
+
+    public String getTitular() {
+        return titular;
+    }
+}

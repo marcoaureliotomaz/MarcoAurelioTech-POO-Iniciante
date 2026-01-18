@@ -3,13 +3,46 @@ package org.example;
 import org.example.abstracao.certo.Cliente;
 import org.example.abstracao.certo.ContaBancaria;
 import org.example.abstracao.errado.SistemaFinanceiro;
+import org.example.heranca.ContaCorrente;
+import org.example.heranca.ContaPoupanca;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
 
+        //Hernança
+        System.out.println("***************** HERANÇA *********************");
+        System.out.println("=== Conta Corrente ===");
+        ContaCorrente cc = new ContaCorrente(
+                "12345-6",
+                "0001",
+                "Marco",
+                1000.00,
+                0.50
+        );
+
+        cc.sacar(100);
+        System.out.println("Saldo CC: " + cc.getSaldo());
+
+        System.out.println("\n=== Conta Poupança ===");
+        ContaPoupanca cp = new ContaPoupanca(
+                "98765-4",
+                "0001",
+                "Marco",
+                1000.00,
+                0.01
+        );
+
+        cp.aplicarRendimento();
+        System.out.println("Saldo CP: " + cp.getSaldo());
+        System.out.println("***************** HERANÇA *********************");
+
+
+
+
         //Jeito Errado de Abstração
+        System.out.println("***************** ABSTRAÇÃO *********************");
         System.out.println("Jeito Errado de Abstração");
         SistemaFinanceiro sistemaFinanceiro = new SistemaFinanceiro();
         SistemaFinanceiro sistema = new SistemaFinanceiro();
@@ -21,6 +54,9 @@ public class Main {
 
         sistema.imprimirResumo();
         System.out.println("Jeito Errado de Abstração");
+
+        System.out.println("*************************************************");
+        System.out.println("*************************************************");
 
 
         //Jeito Certo de Abratração
@@ -38,6 +74,7 @@ public class Main {
         System.out.println("Conta: " + conta.getNumero());
         System.out.println("Saldo atual: " + conta.getSaldo());
         System.out.println("Jeito Certo de Abratração");
+        System.out.println("***************** ABSTRAÇÃO *********************");
 
 
 
