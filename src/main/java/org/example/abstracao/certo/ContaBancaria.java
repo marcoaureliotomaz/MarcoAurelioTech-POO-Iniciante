@@ -1,13 +1,17 @@
 package org.example.abstracao.certo;
-
 public class ContaBancaria {
 
     private String numero;
     private double saldo;
+    private Cliente cliente;
 
-    public ContaBancaria(String numero) {
+    public ContaBancaria(String numero, Cliente cliente) {
+        if (numero == null || numero.isBlank()) {
+            throw new IllegalArgumentException("Número da conta inválido");
+        }
         this.numero = numero;
-        this.saldo = 0.0;
+        this.cliente = cliente;
+        this.saldo = 0;
     }
 
     public void depositar(double valor) {
@@ -33,5 +37,9 @@ public class ContaBancaria {
 
     public String getNumero() {
         return numero;
+    }
+
+    public Cliente getCliente() {
+        return cliente;
     }
 }
