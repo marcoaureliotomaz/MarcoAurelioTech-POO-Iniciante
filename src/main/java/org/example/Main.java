@@ -11,11 +11,43 @@ import org.example.composicao.conta.ContaCorrenteComposicao;
 import org.example.composicao.conta.ContaPoupancaComposicao;
 import org.example.heranca.ContaCorrente;
 import org.example.heranca.ContaPoupanca;
+import org.example.polimorfismo.errado.PagamentoDTO;
+import org.example.polimorfismo.certo.Boleto;
+import org.example.polimorfismo.certo.Cartao;
+import org.example.polimorfismo.certo.PagamentoService;
+import org.example.polimorfismo.certo.Pix;
+import org.example.polimorfismo.errado.PagamentoServiceRuim;
+import org.example.polimorfismo.errado.TipoPagamento;
+
+import java.math.BigDecimal;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
+        //Polimorfismo
+        System.out.println("Polimorfismo");
+        System.out.println("Jeito Errado");
+        PagamentoServiceRuim serviceErrado = new PagamentoServiceRuim();
+
+        serviceErrado.processar(new PagamentoDTO(TipoPagamento.PIX, new BigDecimal("100.00")));
+        serviceErrado.processar(new PagamentoDTO(TipoPagamento.CARTAO, new BigDecimal("250.00")));
+        serviceErrado.processar(new PagamentoDTO(TipoPagamento.BOLETO, new BigDecimal("80.00")));
+        System.out.println("Jeito Errado");
+
+        System.out.println("Jeito Certo");
+        PagamentoService serviceCerto = new PagamentoService();
+
+        serviceCerto.processar(new Pix(), new BigDecimal("100.00"));
+        serviceCerto.processar(new Cartao(), new BigDecimal("250.00"));
+        serviceCerto.processar(new Boleto(), new BigDecimal("80.00"));
+        System.out.println("Jeito Certo");
+        System.out.println("Polimorfismo");
+
+
+
+        //Polimorfismo
+
 
         //Composição
 
